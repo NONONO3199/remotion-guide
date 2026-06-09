@@ -1,91 +1,91 @@
-# Remotion 从入门到高效 —— 用 React 写视频
+# Remotion: From Zero to Pro — Video Creation with React
 
-> 一份面向开发者的 Remotion 实战指南，从安装到进阶，简单易懂，不乏专业。
+> A developer-oriented Remotion practical guide — from installation to advanced, easy to follow, yet professional.
 
-[English Version](./README-en.md)
+[中文版 (Chinese Version)](./README-zh.md)
 
-**Remotion** 是一个基于 React 的视频框架。你可以用 React 组件、CSS、TypeScript 来**编程式地创建视频** —— 不需要 After Effects，不需要时间轴拖拽，写代码就行了。
+**Remotion** is a React-based video framework. You can **programmatically create videos** using React components, CSS, and TypeScript — no After Effects, no timeline dragging, just code.
 
-**适用场景：** 数据可视化视频、产品演示、自动化营销视频、社交媒体内容批量生成、技术分享视频等。
-
----
-
-## 目录
-
-1. [前置准备](#1-前置准备)
-2. [创建第一个 Remotion 项目](#2-创建第一个-remotion-项目)
-3. [项目结构解读](#3-项目结构解读)
-4. [核心概念速览](#4-核心概念速览)
-5. [实战示例](#5-实战示例)
-6. [好用的工具与库](#6-好用的工具与库)
-7. [Claude Code 加速开发](#7-claude-code-加速开发)
-8. [渲染与导出](#8-渲染与导出)
-9. [部署与分享](#9-部署与分享)
-10. [资源与社区](#10-资源与社区)
+**Use cases:** Data visualization videos, product demos, automated marketing content, batch social media generation, tech explainer videos, and more.
 
 ---
 
-## 1. 前置准备
+## Table of Contents
 
-在开始之前，确保你的开发环境满足以下条件：
+1. [Prerequisites](#1-prerequisites)
+2. [Creating Your First Remotion Project](#2-creating-your-first-remotion-project)
+3. [Project Structure Walkthrough](#3-project-structure-walkthrough)
+4. [Core Concepts at a Glance](#4-core-concepts-at-a-glance)
+5. [Practical Examples](#5-practical-examples)
+6. [Useful Tools & Libraries](#6-useful-tools--libraries)
+7. [Claude Code Acceleration](#7-claude-code-acceleration)
+8. [Rendering & Exporting](#8-rendering--exporting)
+9. [Deployment & Sharing](#9-deployment--sharing)
+10. [Resources & Community](#10-resources--community)
 
-| 依赖 | 版本要求 | 检查命令 |
-|------|----------|----------|
+---
+
+## 1. Prerequisites
+
+Make sure your development environment meets the following requirements:
+
+| Dependency | Version | Check Command |
+|------------|---------|---------------|
 | **Node.js** | >= 18 | `node -v` |
-| **包管理器** | npm / pnpm / yarn 任意一个 | `npm -v` |
-| **React 基础** | 了解 JSX、组件、props | — |
+| **Package Manager** | npm / pnpm / yarn (any) | `npm -v` |
+| **React Basics** | Understand JSX, components, props | — |
 
-> **提示：** 如果还没有安装 Node.js，去 [nodejs.org](https://nodejs.org) 下载 LTS 版本即可。
+> **Tip:** If you don't have Node.js installed, download the LTS version from [nodejs.org](https://nodejs.org).
 
 ---
 
-## 2. 创建第一个 Remotion 项目
+## 2. Creating Your First Remotion Project
 
-打开终端，执行以下命令：
+Open your terminal and run:
 
 ```bash
 npx create-video@latest
 ```
 
-交互式向导会问你几个问题：
+The interactive wizard will ask a few questions:
 
 ```
 ? What would you like to name your project? my-video
-? Choose a template:            # 推荐选 "Blank" 从头开始
-? Do you want Tailwind CSS?     # 建议选 Yes，后面可以不用
-? Which package manager?        # npm / pnpm / yarn，选你常用的
+? Choose a template:            # "Blank" is recommended to start fresh
+? Do you want Tailwind CSS?     # Suggest "Yes", you can skip later
+? Which package manager?        # npm / pnpm / yarn — your preference
 ```
 
-等依赖安装完成后，进入项目并启动开发服务器：
+Once dependencies are installed, enter the project and start the dev server:
 
 ```bash
 cd my-video
 npm run dev
 ```
 
-浏览器会自动打开 `http://localhost:3000`，这就是 **Remotion Studio** —— 你的视频预览和调试环境。左侧是时间轴，右侧是画面预览。
+Your browser will open at `http://localhost:3000` — this is **Remotion Studio**, your video preview and debugging environment. Timeline on the left, visual preview on the right.
 
 ---
 
-## 3. 项目结构解读
+## 3. Project Structure Walkthrough
 
-创建好的项目目录长这样：
+A freshly created project looks like this:
 
 ```
 my-video/
 ├── src/
-│   ├── index.ts           # 入口：注册根组件
-│   ├── Root.tsx           # 注册 Composition（视频定义）
-│   └── Composition.tsx    # 你的视频内容（主要在这里写代码）
-├── public/                # 静态资源（图片、音频、字体）
-├── remotion.config.ts     # Remotion 全局配置
-├── package.json           # 项目依赖和脚本
-└── tsconfig.json          # TypeScript 配置
+│   ├── index.ts           # Entry point: registers the root component
+│   ├── Root.tsx           # Registers Composition (video definition)
+│   └── Composition.tsx    # Your video content (where you'll write most code)
+├── public/                # Static assets (images, audio, fonts)
+├── remotion.config.ts     # Remotion global configuration
+├── package.json           # Project dependencies and scripts
+└── tsconfig.json          # TypeScript configuration
 ```
 
-### 每个文件做什么？
+### What each file does
 
-**`src/index.ts`** — 入口文件，基本上不需要改它：
+**`src/index.ts`** — The entry file. You'll rarely need to change it:
 
 ```ts
 import { registerRoot } from "remotion";
@@ -94,7 +94,7 @@ import { RemotionRoot } from "./Root";
 registerRoot(RemotionRoot);
 ```
 
-**`src/Root.tsx`** — 定义你的视频的"元信息"：分辨率、帧率、时长：
+**`src/Root.tsx`** — Defines your video's metadata: resolution, frame rate, duration:
 
 ```tsx
 import { Composition } from "remotion";
@@ -103,78 +103,78 @@ import { MyComp } from "./Composition";
 export const RemotionRoot = () => {
   return (
     <Composition
-      id="MyComp"           // 视频的唯一标识
-      component={MyComp}    // 视频内容组件
-      durationInFrames={60} // 总帧数（30fps 下 = 2 秒）
-      fps={30}              // 帧率
-      width={1280}          // 宽度
-      height={720}          // 高度
+      id="MyComp"           // Unique identifier for this video
+      component={MyComp}    // The video content component
+      durationInFrames={60} // Total frames (at 30fps = 2 seconds)
+      fps={30}              // Frame rate
+      width={1280}          // Width in pixels
+      height={720}          // Height in pixels
     />
   );
 };
 ```
 
-**`src/Composition.tsx`** — 核心文件，你在这里写视频的每一帧内容：
+**`src/Composition.tsx`** — The core file where you code every frame of your video:
 
 ```tsx
 import { useCurrentFrame } from "remotion";
 
 export const MyComp = () => {
-  const frame = useCurrentFrame(); // 当前是第几帧（从 0 开始）
+  const frame = useCurrentFrame(); // Current frame number (starting at 0)
 
   return (
     <div style={{ flex: 1, display: "flex", justifyContent: "center", alignItems: "center" }}>
-      <h1>当前帧：{frame}</h1>
+      <h1>Current Frame: {frame}</h1>
     </div>
   );
 };
 ```
 
-**`remotion.config.ts`** — 全局配置：
+**`remotion.config.ts`** — Global configuration:
 
 ```ts
 import { Config } from "@remotion/cli/config";
 
-Config.setVideoImageFormat("jpeg");  // 图片格式
-Config.setOverwriteOutput(true);     // 渲染时覆盖已有文件
+Config.setVideoImageFormat("jpeg");  // Image format
+Config.setOverwriteOutput(true);     // Overwrite existing files on render
 ```
 
 ---
 
-## 4. 核心概念速览
+## 4. Core Concepts at a Glance
 
-Remotion 的核心思想很简单：**每一帧就是一个 React 渲染**。你写好一个 React 组件，Remotion 在不同的帧号下重复渲染它，连起来就是视频。
+Remotion's core idea is simple: **each frame is one React render**. You write a React component, and Remotion re-renders it at different frame numbers. String them together, and you have a video.
 
 ### 4.1 `useCurrentFrame()`
 
-返回当前帧号（从 0 开始）。这是最常用的 Hook，一切动画都基于它。
+Returns the current frame number (starting at 0). This is the most commonly used Hook — all animations are based on it.
 
 ```tsx
 const frame = useCurrentFrame();
 // frame = 0, 1, 2, 3, ... 59
 ```
 
-### 4.2 `interpolate()` — 数值映射
+### 4.2 `interpolate()` — Value Mapping
 
-把帧号映射为任意数值，最常用的动画函数：
+Maps the frame number to any numeric value. The most important animation function:
 
 ```tsx
 import { interpolate, useCurrentFrame } from "remotion";
 
 const frame = useCurrentFrame();
 
-// 在 0~30 帧之间，把透明度从 0 变到 1
+// Over frames 0→30, change opacity from 0 to 1
 const opacity = interpolate(frame, [0, 30], [0, 1]);
 
-// 在 0~60 帧之间，把 X 坐标从 -100 变到 0
+// Over frames 0→60, move X from -100 to 0
 const translateX = interpolate(frame, [0, 60], [-100, 0]);
 ```
 
-**语法：** `interpolate(当前值, [输入范围], [输出范围])`
+**Syntax:** `interpolate(currentValue, [inputRange], [outputRange])`
 
-### 4.3 `spring()` — 弹性动画
+### 4.3 `spring()` — Physics-Based Animation
 
-弹簧物理动画，比线性过渡更有质感：
+Spring physics animation for more natural movement:
 
 ```tsx
 import { spring, useCurrentFrame, useVideoConfig } from "remotion";
@@ -187,7 +187,7 @@ const scale = spring({
   config: { damping: 10, stiffness: 100 },
 });
 
-// 也支持 from / to:
+// Also supports from / to:
 const progress = spring({
   frame,
   fps,
@@ -196,26 +196,26 @@ const progress = spring({
 });
 ```
 
-`spring` vs `interpolate`：`interpolate` 是线性映射，`spring` 有物理弹性效果，更适合入场/退场动画。
+`spring` vs `interpolate`: `interpolate` is linear mapping; `spring` has physical elasticity — better for entrance/exit animations.
 
-### 4.4 `Sequence` — 时序编排
+### 4.4 `Sequence` — Timeline Orchestration
 
-把多个组件按顺序排列播放：
+Play multiple components in sequence:
 
 ```tsx
 import { Sequence } from "remotion";
 
 <Sequence from={0} durationInFrames={30}>
-  <Intro />        {/* 0~29 帧播放 */}
+  <Intro />        {/* Plays during frames 0~29 */}
 </Sequence>
 <Sequence from={30} durationInFrames={60}>
-  <Main />         {/* 30~89 帧播放 */}
+  <Main />         {/* Plays during frames 30~89 */}
 </Sequence>
 ```
 
-### 4.5 参数系统
+### 4.5 Parameter System
 
-给 Composition 传入自定义参数，在 Remotion Studio 右侧面板可以直接修改：
+Pass custom props to your Composition. They become editable in Remotion Studio's right sidebar:
 
 ```tsx
 // Root.tsx
@@ -234,17 +234,17 @@ import { Sequence } from "remotion";
 
 // Composition.tsx
 export const MyComp = ({ title, color }) => {
-  // 直接使用 title 和 color
+  // Use title and color directly
 };
 ```
 
 ---
 
-## 5. 实战示例
+## 5. Practical Examples
 
-### 示例 1：文字淡入动画
+### Example 1: Text Fade-in
 
-最简单的入场效果 —— 文字从透明到显现 + 轻微上移：
+The simplest entrance effect — text goes from invisible to visible with a slight upward movement:
 
 ```tsx
 import { interpolate, useCurrentFrame } from "remotion";
@@ -252,7 +252,7 @@ import { interpolate, useCurrentFrame } from "remotion";
 export const TextFadeIn = ({ text = "Hello Remotion" }) => {
   const frame = useCurrentFrame();
 
-  // 前 30 帧：透明度 0→1，向上移动 20px→0
+  // First 30 frames: opacity 0→1, move up 20px→0
   const opacity = interpolate(frame, [0, 30], [0, 1], { extrapolateRight: "clamp" });
   const translateY = interpolate(frame, [0, 30], [20, 0], { extrapolateRight: "clamp" });
 
@@ -281,12 +281,12 @@ export const TextFadeIn = ({ text = "Hello Remotion" }) => {
 };
 ```
 
-### 示例 2：图片幻灯片
+### Example 2: Image Slideshow
 
-用 `Sequence` 实现多张图片依次切换 + 渐变过渡：
+Use cross-fading to smoothly switch between multiple images:
 
 ```tsx
-import { Img, Sequence, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
+import { Img, interpolate, useCurrentFrame } from "remotion";
 
 const images = [
   "https://picsum.photos/seed/1/1280/720",
@@ -297,7 +297,7 @@ const images = [
 const Slide = ({ src, index }: { src: string; index: number }) => {
   const frame = useCurrentFrame();
 
-  // 每张图持续 60 帧，前后 10 帧做淡入淡出
+  // Each image lasts 60 frames, with 10-frame fade in and out
   const opacity = interpolate(
     frame,
     [index * 60, index * 60 + 10, index * 60 + 50, index * 60 + 60],
@@ -321,31 +321,31 @@ export const ImageSlideshow = () => (
 );
 ```
 
-### 示例 3：数据图表
+### Example 3: Data Visualization Chart
 
-结合 Recharts 做数据可视化视频，让柱状图"长"出来：
+Use Recharts to create animated bar charts where bars "grow" into view:
 
 ```tsx
 import { interpolate, useCurrentFrame, spring, useVideoConfig } from "remotion";
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, ResponsiveContainer } from "recharts";
 
 const rawData = [
-  { name: "一月", value: 4000 },
-  { name: "二月", value: 3000 },
-  { name: "三月", value: 2000 },
-  { name: "四月", value: 2780 },
-  { name: "五月", value: 1890 },
-  { name: "六月", value: 2390 },
+  { name: "Jan", value: 4000 },
+  { name: "Feb", value: 3000 },
+  { name: "Mar", value: 2000 },
+  { name: "Apr", value: 2780 },
+  { name: "May", value: 1890 },
+  { name: "Jun", value: 2390 },
 ];
 
 export const DataChart = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
-  // 弹簧动画控制整体出现
+  // Spring animation for the chart entrance
   const entrance = spring({ frame, fps, config: { damping: 12, stiffness: 80 } });
 
-  // 模拟数据"生长"：每 5 帧出现一个数据点
+  // Simulate data "growing": each bar animates in 5 frames apart
   const data = rawData.map((d, i) => ({
     ...d,
     value: interpolate(frame, [i * 5, i * 5 + 20], [0, d.value], {
@@ -377,21 +377,21 @@ export const DataChart = () => {
 };
 ```
 
-完整的示例代码在 [`examples/`](./examples/) 目录下。
+Full example code is in the [`examples/`](./examples/) directory.
 
 ---
 
-## 6. 好用的工具与库
+## 6. Useful Tools & Libraries
 
 ### 6.1 Tailwind CSS v4
 
-Remotion 官方支持 Tailwind CSS v4，安装 `@remotion/tailwind-v4`：
+Remotion officially supports Tailwind CSS v4 via `@remotion/tailwind-v4`:
 
 ```bash
 npm install @remotion/tailwind-v4
 ```
 
-然后在 `remotion.config.ts` 中启用：
+Enable it in `remotion.config.ts`:
 
 ```ts
 import { Config } from "@remotion/cli/config";
@@ -400,59 +400,59 @@ import { enableTailwind } from "@remotion/tailwind-v4";
 Config.overrideWebpackConfig((config) => enableTailwind(config));
 ```
 
-现在你可以在组件中直接使用 Tailwind 类名了（注意 Remotion 中直接用 `className`，不需要 import CSS 文件）。
+Now you can use Tailwind classes directly in your components (just use `className`, no CSS import needed).
 
-### 6.2 图表库
+### 6.2 Chart Libraries
 
-| 库 | 特点 | 安装 |
-|----|------|------|
-| **Recharts** | 简单易用，React 原生，适合入门 | `npm install recharts` |
-| **Nivo** | 图表种类多，美观，基于 D3 | `npm install @nivo/bar @nivo/core` |
+| Library | Features | Install |
+|---------|----------|---------|
+| **Recharts** | Simple, React-native, beginner-friendly | `npm install recharts` |
+| **Nivo** | Rich chart types, beautiful, D3-based | `npm install @nivo/bar @nivo/core` |
 
-> 在 Remotion 中使用图表需要注意的是，大多数图表库依赖 SVG，在 Remotion 中渲染完全没问题。如果有动画需求，用 `interpolate` 动态修改数据即可。
+> Most chart libraries rendered as SVG work perfectly in Remotion. For animations, dynamically modify data with `interpolate`.
 
 ### 6.3 FFmpeg
 
-FFmpeg 是视频编解码的底层工具。很多 Remotion 的高级功能（如音频处理、GIF 导出、透明视频等）需要 FFmpeg。
+FFmpeg is the underlying video codec tool. Many advanced Remotion features (audio processing, GIF export, transparent videos, etc.) require FFmpeg.
 
-**安装方法：**
+**Installation:**
 
-- **Windows:** 下载 [gyan.dev FFmpeg builds](https://www.gyan.dev/ffmpeg/builds/)，解压后将 `bin` 目录添加到 PATH
+- **Windows:** Download from [gyan.dev FFmpeg builds](https://www.gyan.dev/ffmpeg/builds/), extract and add `bin` to PATH
 - **macOS:** `brew install ffmpeg`
 - **Linux:** `sudo apt install ffmpeg`
 
 ```bash
-# 验证安装
+# Verify installation
 ffmpeg -version
 ```
 
-### 6.4 其他推荐
+### 6.4 Other Recommendations
 
-- **@remotion/google-fonts** — 加载 Google 字体到视频中
-- **lottie-react** — 播放 Lottie 动画（After Effects 导出的矢量动画）
-- **three.js / @react-three/fiber** — 3D 场景渲染
+- **@remotion/google-fonts** — Load Google Fonts into your videos
+- **lottie-react** — Play Lottie animations (vector animations from After Effects)
+- **three.js / @react-three/fiber** — 3D scene rendering
 
 ---
 
-## 7. Claude Code 加速开发
+## 7. Claude Code Acceleration
 
-如果你使用 [Claude Code](https://claude.ai/code)（VS Code / JetBrains 插件），可以通过官方技能和 MCP 服务器**大幅提升 Remotion 开发效率**。
+If you use [Claude Code](https://claude.ai/code) (VS Code / JetBrains extension), you can **dramatically boost Remotion development efficiency** with official skills and MCP servers.
 
-### 7.1 安装官方 Remotion 技能库
+### 7.1 Install the Official Remotion Skill Pack
 
-Remotion 团队维护了一个包含 **38 条最佳实践规则** 的技能库，涵盖动画、音频、字幕、字体、3D、地图等全部领域。
+The Remotion team maintains a skill pack with **38 best-practice rules** covering animation, audio, captions, fonts, 3D, maps, and more.
 
 ```bash
 npx skills add remotion-dev/skills
 ```
 
-安装后，Claude Code 会自动理解 Remotion 的最佳实践，你直接用自然语言描述视频效果，AI 就会生成符合规范的代码。
+Once installed, Claude Code automatically understands Remotion best practices. Describe your desired video effect in natural language, and the AI generates compliant code.
 
-### 7.2 配置 @remotion/mcp 服务器
+### 7.2 Configure the @remotion/mcp Server
 
-MCP（Model Context Protocol）让 Claude Code 可以直接调用 Remotion CLI 命令。
+MCP (Model Context Protocol) allows Claude Code to directly invoke Remotion CLI commands.
 
-在项目的 `.claude/mcp.json` 中添加：
+Add this to your project's `.claude/mcp.json`:
 
 ```json
 {
@@ -465,120 +465,120 @@ MCP（Model Context Protocol）让 Claude Code 可以直接调用 Remotion CLI �
 }
 ```
 
-配置后，Claude Code 可以：
-- 列出项目和 Composition 信息
-- 直接渲染单帧或整段视频
-- 检查代码是否符合 Remotion 规范
+With this configured, Claude Code can:
+- List project and Composition information
+- Render individual frames or entire videos
+- Check if your code follows Remotion conventions
 
-### 7.3 实际效果
+### 7.3 Real-World Impact
 
-有了技能 + MCP 配置后，你可以这样跟 Claude Code 对话：
+With the skill pack + MCP configured, you can talk to Claude Code like this:
 
-> "帮我做一个 5 秒的 MG 风格 logo 动画，蓝色渐变背景，logo 从中间弹入，带轻微旋转"
+> "Create a 5-second motion graphics logo animation with a blue gradient background — the logo bounces in from center with a slight rotation"
 
-Claude Code 会直接生成完整的、可运行的 Component 代码，调用 Remotion Studio 预览效果，并支持实时修改。
+Claude Code will generate complete, runnable Component code, launch Remotion Studio for preview, and support real-time edits.
 
-**效率提升：** 从手动查文档、写样板代码 → 一句话描述 → 即时预览 → 迭代修改，开发速度提升 3-5 倍。
+**Efficiency boost:** From manually reading docs and writing boilerplate → one-sentence description → instant preview → iterate — development speed improves 3–5x.
 
 ---
 
-## 8. 渲染与导出
+## 8. Rendering & Exporting
 
-在 Remotion Studio 中调试满意后，用命令行渲染 MP4：
+Once you're satisfied in Remotion Studio, render to MP4 from the command line:
 
 ```bash
-# 渲染整个视频
+# Render the entire video
 npx remotion render MyComp out/video.mp4
 
-# 指定帧范围
+# Specify a frame range
 npx remotion render MyComp out/clip.mp4 --frames=0-60
 
-# 指定编码参数
+# Specify encoding parameters
 npx remotion render MyComp out/video.mp4 --codec=h264 --crf=18
 
-# 渲染为 GIF
+# Render as GIF
 npx remotion render MyComp out/demo.gif --codec=gif
 ```
 
-**常用参数：**
+**Common flags:**
 
-| 参数 | 说明 |
-|------|------|
-| `--codec=h264` | H.264 编码（兼容性最好） |
-| `--codec=h265` | H.265 编码（体积更小） |
-| `--crf=18` | 画质控制（0-51，越小越清晰，18 是视觉无损） |
-| `--scale=0.5` | 缩放渲染（先渲一半尺寸快速预览） |
-| `--frames=0-60` | 只渲染指定帧范围 |
+| Flag | Description |
+|------|-------------|
+| `--codec=h264` | H.264 encoding (best compatibility) |
+| `--codec=h265` | H.265 encoding (smaller file size) |
+| `--crf=18` | Quality control (0-51, lower = better. 18 is visually lossless) |
+| `--scale=0.5` | Scale down render (quick preview at half resolution) |
+| `--frames=0-60` | Render only the specified frame range |
 
-其他渲染目标：
+Other render targets:
 
 ```bash
-# 渲染为图片序列
+# Render a single still frame
 npx remotion still MyComp out/frame.png --frame=30
 
-# 渲染为透明视频（需 FFmpeg）
+# Render a transparent video (requires FFmpeg)
 npx remotion render MyComp out/transparent.mov --codec=prores --image-format=PNG
 ```
 
 ---
 
-## 9. 部署与分享
+## 9. Deployment & Sharing
 
-### 方法 1：直接上传 MP4
+### Method 1: Upload MP4 Directly
 
-渲染出的 `.mp4` 文件可以直接上传到 B 站、YouTube、社交媒体等任何视频平台。
+The rendered `.mp4` file can be uploaded directly to YouTube, Twitter, Bilibili, or any video platform.
 
-### 方法 2：部署 Remotion Studio（Server-Side Rendering）
+### Method 2: Server-Side Rendering
 
-用 `@remotion/lambda` 或 `@remotion/renderer` 将渲染服务部署到服务器，实现 API 驱动的视频生成：
+Use `@remotion/lambda` or `@remotion/renderer` to deploy rendering to a server for API-driven video generation:
 
 ```bash
 npm install @remotion/lambda
 ```
 
-适合需要动态生成视频的场景（如：用户输入数据 → 生成个性化视频）。
+Ideal for scenarios requiring dynamic video generation (e.g., user inputs data → generate personalized video).
 
-### 方法 3：GitHub Pages 预览
+### Method 3: GitHub Pages Preview
 
-把 Remotion bundle 部署到 GitHub Pages，让其他人可以直接在浏览器中预览：
+Bundle your Remotion project and deploy to GitHub Pages so others can preview it in the browser:
 
 ```bash
 npx remotion bundle
-# 将 build/ 目录部署到 GitHub Pages
+# Deploy the build/ directory to GitHub Pages
 ```
 
 ---
 
-## 10. 资源与社区
+## 10. Resources & Community
 
-| 资源 | 链接 |
-|------|------|
-| **官方文档** | [remotion.dev/docs](https://remotion.dev/docs) |
-| **API 参考** | [remotion.dev/api](https://remotion.dev/api) |
-| **官方示例** | [github.com/remotion-dev/remotion](https://github.com/remotion-dev/remotion) |
-| **模板市场** | [remotion.dev/templates](https://remotion.dev/templates) |
+| Resource | Link |
+|----------|------|
+| **Official Docs** | [remotion.dev/docs](https://remotion.dev/docs) |
+| **API Reference** | [remotion.dev/api](https://remotion.dev/api) |
+| **Official Examples** | [github.com/remotion-dev/remotion](https://github.com/remotion-dev/remotion) |
+| **Template Marketplace** | [remotion.dev/templates](https://remotion.dev/templates) |
 | **Discord** | [remotion.dev/discord](https://remotion.dev/discord) |
 | **Twitter/X** | [@remotion](https://x.com/remotion) |
 
-**推荐阅读顺序：** 官方文档 Getting Started → API 参考中的 `interpolate` / `spring` / `Sequence` → 模板市场看源码学习 → Discord 提问交流。
+**Recommended reading order:** Official Docs Getting Started → API Reference for `interpolate` / `spring` / `Sequence` → Template Marketplace source code → Discord for Q&A.
 
 ---
 
-## 附录：常见问题
+## FAQ
 
-### Q: Remotion 视频和 After Effects 有什么区别？
+### Q: Remotion vs After Effects?
 
-AE 是 GUI 时间轴工具，Remotion 是代码驱动的。Remotion 的优势是：可以复用代码逻辑、批量生成、版本管理、CI/CD 集成、动态数据绑定。
+AE is a GUI timeline tool; Remotion is code-driven. Remotion's advantages: reusable code logic, batch generation, version control, CI/CD integration, dynamic data binding.
 
-### Q: 渲染速度慢怎么办？
+### Q: Rendering is slow — what can I do?
 
-- 减小分辨率测试（`--scale=0.5`）
-- 使用 `--concurrency` 多线程渲染
-- 复杂动画考虑简化或预计算
+- Lower resolution for testing (`--scale=0.5`)
+- Use `--concurrency` for multi-threaded rendering
+- Simplify or precompute complex animations
 
-### Q: 能在视频中放真实的视频/音频吗？
+### Q: Can I embed real video/audio files?
 
-可以。用 `<Video>` 和 `<Audio>` 组件：
+Yes. Use the `<Video>` and `<Audio>` components:
 
 ```tsx
 import { Video, Audio } from "remotion";
@@ -586,10 +586,10 @@ import { Video, Audio } from "remotion";
 <Audio src="/bgm.mp3" />
 ```
 
-### Q: 如何支持中文字体？
+### Q: How to use CJK fonts?
 
-把字体文件放在 `public/fonts/`，然后在 CSS 中用 `@font-face` 引入，或者使用 `@remotion/google-fonts` 加载支持中文的 Google 字体（如 Noto Sans SC）。
+Place font files in `public/fonts/`, then use `@font-face` in CSS, or use `@remotion/google-fonts` to load CJK-capable Google Fonts (e.g., Noto Sans SC).
 
 ---
 
-**License:** MIT — 欢迎自由使用、修改和分享。
+**License:** MIT — Free to use, modify, and share.
