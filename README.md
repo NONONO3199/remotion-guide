@@ -2,6 +2,8 @@
 
 > 一份面向开发者的 Remotion 实战指南，从安装到进阶，简单易懂，不乏专业。
 
+[English Version](./README-en.md)
+
 **Remotion** 是一个基于 React 的视频框架。你可以用 React 组件、CSS、TypeScript 来**编程式地创建视频** —— 不需要 After Effects，不需要时间轴拖拽，写代码就行了。
 
 **适用场景：** 数据可视化视频、产品演示、自动化营销视频、社交媒体内容批量生成、技术分享视频等。
